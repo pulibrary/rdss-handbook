@@ -28,8 +28,9 @@ The runner's duties are as follows:
 * Bring error tickets to the RDSS team's attention at check-in for prioritization.
 * If a ticket is a work-stopping issue/considered high priority and is therefore assigned to the current sprint, it receives the "unplanned work" [label](sprints.md) in GitHub.
 * In the ticket, include a checkbox to mark the issue resolved in Honeybadger as part of the acceptance criteria if appropriate ([example here](https://github.com/pulibrary/pdc_describe/issues/1513)).
-
-* Check the failed jobs queue for PDC Describe in production. See [details](https://github.com/pulibrary/pdc_describe/blob/main/docs/sidekiq_jobs.md)
+* Sidekiq Queues send emails and run jobs in the background.  If there are jobs in the Dead queue or old retries we need to understand what went wrong and try to fix it.
+  * Check the retries and dead jobs queue for [PDC Describe in production](https://datacommons.princeton.edu/describe/sidekiq). See [details](https://github.com/pulibrary/pdc_describe/blob/main/docs/sidekiq_jobs.md)
+  * Check the retries and dead jobs queue for [Tigerdata in production](https://tigerdata-prod.princeton.edu/sidekiq).
 
 * Review and merge [dependabot PRs in our repositories](https://github.com/pulls/search?q=is%3Aopen+is%3Apr+draft%3Afalse+repo%3Apulibrary%2Fpdc_describe+repo%3Apulibrary%2Fpdc_discovery+repo%3Apulibrary%2Forcid_princeton_hanami+repo%3Apulibrary%2Fdataspace_embargo_lifter+repo%3Apulibrary%2Fdataspace_preservation+repo%3Apulibrary%2Frdss-handbook+repo%3Apulibrary%2Ftigerdata-app+repo%3APrincetonUniversityLibrary%2Ftigerdata-config+repo%3APrincetonUniversityLibrary%2Fetd_transformer+sort%3Acreated-asc+). Make sure they pass CI and deploy them to staging before merging them.
 
